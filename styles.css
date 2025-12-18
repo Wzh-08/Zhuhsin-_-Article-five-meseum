@@ -1,0 +1,265 @@
+/* =========================================================
+   styles.css｜台南五館快速入口（最終完整版・黑色框已修正）
+   可一鍵複製使用
+   ========================================================= */
+
+/* ========== CSS Reset (Meyer Reset) ========== */
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+body { line-height: 1; }
+ol, ul { list-style: none; }
+blockquote, q { quotes: none; }
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: '';
+  content: none;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* ========== 1. CSS 變數 ========== */
+:root {
+  --color-bg: #fff7ed;
+  --color-surface: #fff2d8;
+  --color-surface-strong: #ffe8bd;
+  --color-text: #3f2a1d;
+  --color-muted: #7b5b43;
+  --color-accent: #d97706;
+  --color-accent-2: #e76f51;
+  --color-map: #2a9d8f;
+
+  --radius-xl: 24px;
+  --radius-md: 0.75rem;
+
+  --shadow-1: 0 6px 24px rgba(63, 42, 29, 0.14);
+  --shadow-2: 0 10px 40px rgba(63, 42, 29, 0.18);
+
+  --bg-image: url("background.png");
+  --bg-overlay: linear-gradient(
+    180deg,
+    rgba(255, 247, 237, 0.85),
+    rgba(255, 247, 237, 0.85)
+  );
+}
+
+/* ========== 2. 全域設定 ========== */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Nunito", "Quicksand", ui-sans-serif, system-ui,
+    -apple-system, "Noto Sans TC", sans-serif;
+  color: var(--color-text);
+
+  /* 重點：不使用 fixed，避免背景拼接線 */
+  background:
+    var(--bg-overlay),
+    var(--bg-image) center / cover no-repeat;
+}
+
+/* ========== 無障礙工具 ========== */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  color: #000;
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-1);
+  z-index: 9999;
+}
+
+/* ========== 3. Header ========== */
+.site-header {
+  padding: clamp(20px, 4vw, 40px) 20px 12px;
+  text-align: center;
+}
+.site-header__title {
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  letter-spacing: 0.02em;
+}
+.site-header__subtitle {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+/* ========== 4. Main（黑色框修正重點） ========== */
+.main {
+  padding: 20px;
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+}
+
+/* 🔧 移除 main 被 focus 時的瀏覽器黑框 */
+.main:focus,
+.main:focus-visible {
+  outline: none;
+}
+
+/* ========== 5. Grid Layout ========== */
+.link-grid {
+  display: grid;
+  gap: 16px;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 576px) {
+  .link-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 992px) {
+  .link-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ========== 6. Card 元件 ========== */
+.link-card {
+  aspect-ratio: 1.6 / 1;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  padding: 1.5rem 1rem;
+  background: linear-gradient(
+    180deg,
+    var(--color-surface),
+    var(--color-surface-strong)
+  );
+  border: 1px solid rgba(63, 42, 29, 0.08);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-1);
+
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.link-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2);
+}
+
+.link-card:focus-visible {
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--color-accent) 35%, white),
+    var(--shadow-2);
+}
+
+/* ========== 7. Card 內容 ========== */
+.link-card__badge {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--color-accent) 85%, white);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.link-card__title {
+  font-size: 1.25rem;
+  margin: 0.25rem 0;
+}
+
+.link-card__desc {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  margin-bottom: 0.6rem;
+}
+
+.link-card__cta {
+  margin-top: 0.4rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(63, 42, 29, 0.08);
+  border-radius: 999px;
+}
+
+/* 地圖卡片 */
+.link-card--map {
+  border-bottom: 6px solid var(--color-map);
+}
+
+/* ========== 8. Footer Signature ========== */
+.signature {
+  position: fixed;
+  right: 15px;
+  bottom: 10px;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ========== 9. Reduced Motion ========== */
+@media (prefers-reduced-motion: reduce) {
+  .link-card {
+    transition: none;
+  }
+}

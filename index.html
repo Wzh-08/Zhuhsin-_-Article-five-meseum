@@ -1,0 +1,93 @@
+<!-- index.html (更新版) -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>台南五館快速入口</title>
+  <meta name="description" content="台南五座博物館與一鍵地圖開啟的快速入口：奇美博物館、國立臺灣史前文化博物館(南科考古館)、國立臺灣歷史博物館、台南市美術館、樹谷生活科學館，以及五館 Google 地圖。" />
+  <meta name="theme-color" content="#f4a261" />
+  <!-- 柔軟字體（標題使用）：Nunito / Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <!-- OG 圖片（如有檔案放同層，請改成對應路徑） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="台南五館快速入口" />
+  <meta property="og:description" content="五座博物館＋一鍵地圖，暖色風格連結面板。" />
+  <meta property="og:image" content="background.png" />
+  <meta property="og:locale" content="zh_TW" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="site-header" role="banner">
+    <h1 class="site-header__title">台南五館快速入口</h1>
+    <p class="site-header__subtitle">可用鍵盤 1–6 直接開啟連結</p>
+  </header>
+
+  <main id="main" class="main" role="main" tabindex="-1" aria-label="主要內容：六個快速連結">
+    <section class="link-grid" aria-label="連結面板">
+      <!-- 1 -->
+      <a class="link-card" href="https://www.chimeimuseum.org/" target="_blank" rel="noopener noreferrer"
+         data-shortcut="1" aria-label="奇美博物館（在新分頁開啟）">
+        <span class="link-card__badge" aria-hidden="true">1</span>
+        <h2 class="link-card__title">奇美博物館</h2>
+        <p class="link-card__desc">Chimei Museum</p>
+        <span class="link-card__cta" aria-hidden="true">前往官網 ↗</span>
+      </a>
+
+      <!-- 2 -->
+      <a class="link-card" href="https://stsp.nmp.gov.tw/" target="_blank" rel="noopener noreferrer"
+         data-shortcut="2" aria-label="國立臺灣史前文化博物館（南科考古館）（在新分頁開啟）">
+        <span class="link-card__badge" aria-hidden="true">2</span>
+        <h2 class="link-card__title">史前館｜南科考古館</h2>
+        <p class="link-card__desc">NMP｜Southern Branch</p>
+        <span class="link-card__cta" aria-hidden="true">前往官網 ↗</span>
+      </a>
+
+      <!-- 3 -->
+      <a class="link-card" href="https://www.nmth.gov.tw/" target="_blank" rel="noopener noreferrer"
+         data-shortcut="3" aria-label="國立臺灣歷史博物館（在新分頁開啟）">
+        <span class="link-card__badge" aria-hidden="true">3</span>
+        <h2 class="link-card__title">國立臺灣歷史博物館</h2>
+        <p class="link-card__desc">National Museum of Taiwan History</p>
+        <span class="link-card__cta" aria-hidden="true">前往官網 ↗</span>
+      </a>
+
+      <!-- 4 -->
+      <a class="link-card" href="https://www.tnam.museum/" target="_blank" rel="noopener noreferrer"
+         data-shortcut="4" aria-label="台南市美術館（在新分頁開啟）">
+        <span class="link-card__badge" aria-hidden="true">4</span>
+        <h2 class="link-card__title">台南市美術館</h2>
+        <p class="link-card__desc">Tainan Art Museum</p>
+        <span class="link-card__cta" aria-hidden="true">前往官網 ↗</span>
+      </a>
+
+      <!-- 5 -->
+      <a class="link-card" href="https://www.tvsm.com.tw/" target="_blank" rel="noopener noreferrer"
+         data-shortcut="5" aria-label="樹谷生活科學館（在新分頁開啟）">
+        <span class="link-card__badge" aria-hidden="true">5</span>
+        <h2 class="link-card__title">樹谷生活科學館</h2>
+        <p class="link-card__desc">Tree Valley Life Science Museum</p>
+        <span class="link-card__cta" aria-hidden="true">前往官網 ↗</span>
+      </a>
+
+      <!-- 6：五館地圖 -->
+      <a class="link-card link-card--map" href="https://maps.app.goo.gl/K3fw6Qn34cAQqyy38" target="_blank" rel="noopener noreferrer"
+         data-shortcut="6" aria-label="五個博物館 Google 地圖（在新分頁開啟）">
+        <span class="link-card__badge" aria-hidden="true">6</span>
+        <h2 class="link-card__title">五館 Google 地圖</h2>
+        <p class="link-card__desc">All five museums on Google Maps</p>
+        <span class="link-card__cta" aria-hidden="true">開啟地圖 ↗</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- 需求 ③：移除原有 footer 提示，改為右下角標記 -->
+  <div class="signature" aria-hidden="true">ZhuHsin Promgram</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
